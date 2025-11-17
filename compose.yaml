@@ -1,0 +1,25 @@
+services:
+    app:
+        image: node:lts-alpine
+        command: sh -c "yarn install && yarn run dev"
+        ports:
+            - 3000:3000
+        working_dir: /app
+        volumes:
+            - ./:/app
+        environment:
+            MYSQL_HOST: mysql
+            MYSQL_USER: root
+            MYSQL_PASSWORD: secret
+            MYSQL_DB: docker_workshop
+
+    mysql:
+        image: mysql:8.0
+        volumes:
+            - docker-workshop-mysql-data:/var/lib/mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: secret
+            MYSQL_DATABASE: docker_workshop
+
+volumes:
+    docker-workshop-mysql-data:
